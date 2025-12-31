@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMaster Pro - To Do List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-50 font-['Inter'] min-h-screen">
+    <div class="container mx-auto">
+      <header class="bg-indigo-600 rounded-b-xl shadow-lg mb-4 p-4 md:p-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📋</span>
+            <span class="font-bold text-xl text-slate-100">TaskMaster Pro</span>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <div class="flex items-center gap-3 order-1 md:order-2">
+              <div class="w-12 h-12 md:w-16 md:h-16 bg-indigo-50 rounded-full flex items-center justify-center text-slate-800 font-bold text-lg md:text-xl">
+                SA
+              </div>
+              <div class="text-center md:text-left">
+                <h1 class="text-lg md:text-xl font-bold text-slate-100">
+                  Sabda Avicenna
+                </h1>
+                <p class="text-slate-50 text-xs md:text-sm">
+                  Senior Web Developer
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center md:text-right px-4 py-2 rounded-lg order-2 md:order-1">
+              <p
+                id="current-day"
+                class="font-semibold text-slate-200 text-sm md:text-base"
+              ></p>
+              <p
+                id="current-date"
+                class="text-xs md:text-sm text-slate-100"
+              ></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="mb-4 px-4 py-2">
+        <div
+          class="bg-gray-100 p-6 md:p-8 rounded-xl shadow-lg border border-slate-100">
+          <h2 class="text-xl font-bold text-slate-800 mb-4">
+            Add New Task
+          </h2>
+          <article class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2">
+              <textarea
+                id="task-input"
+                class="w-full p-4 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition resize-none"
+                rows="3"
+                placeholder="What are you gonna do today?"
+              ></textarea>
+              <!-- <input type="date" id="task-date" class="p-3 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"> -->
+            </div>
+            <div class="flex flex-col gap-3">
+              <select
+                id="task-priority"
+                class="p-3 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+              </select>
+              <button
+                id="add-task"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-200 transform hover:scale-105">
+                Submit Task
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <main class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-4 px-4 py-2">
+        <section class="bg-gray-100 rounded-xl shadow-lg p-6 md:p-8">
+          <nav class="flex justify-between items-center mb-3">
+            <h2
+              class="font-bold text-slate-800 text-xl flex items-center gap-3"
+            >
+              📅 To Do
+              <span
+                id="todo-count"
+                class="bg-indigo-100 text-indigo-600 text-sm px-3 py-1 rounded-full font-medium"
+                >0</span
+              >
+            </h2>
+            <button
+              id="delete-all"
+              class="text-red-100 bg-red-600 text-sm hover:text-red-200 font-medium px-3 py-1 rounded-lg hover:bg-red-800 transition"
+            >
+              Delete All
+            </button>
+          </nav>
+          <article id="todo-list" class="space-y-4 min-h-[300px] border border-solid border-slate-300 p-4 rounded-lg">
+            <div class="text-center py-12 text-slate-400">
+              <div class="text-4xl mb-2">📝</div>
+              <p>No Available Tasks</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="bg-gray-100 rounded-xl shadow-lg p-6 md:p-8">
+          <h2
+            class="font-bold text-slate-800 text-xl mb-3 flex items-center gap-3">
+            ✅ Done
+            <span
+              id="done-count"
+              class="bg-green-100 text-green-600 text-sm px-3 py-1 rounded-full font-medium"
+              >0</span
+            >
+          </h2>
+          <article id="done-list" class="space-y-4 opacity-70 min-h-[300px]  border border-solid border-slate-300 p-4 rounded-lg">
+            <div class="text-center py-12 text-slate-400">
+              <div class="text-4xl mb-2">🎉</div>
+              <p>No Submitted Tasks</p>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer
+        class="bg-indigo-600 rounded-t-xl shadow-lg p-4 text-center border-t border-slate-100"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <div class="text-sm text-slate-100">
+            © 2025 TaskMaster Pro. Made with ❤️ by Sabda
+          </div>
+          <div class="flex gap-4 text-sm text-slate-50">
+            <span>v1.0.0</span>
+            <span>•</span>
+            <span>Modern To-Do App</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
